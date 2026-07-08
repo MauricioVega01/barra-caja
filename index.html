@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barra Caja · Ingresos y Egresos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <p class="hero__eyebrow">CONTROL DE CAJA</p>
+      <h1 class="hero__titulo">BARRA CAJA</h1>
+      <p class="hero__subtitulo">Ingresos y egresos de la barra, movimiento por movimiento.</p>
+    </header>
+
+    <section class="resumen" id="resumen">
+      <div class="resumen__item resumen__item--ingreso">
+        <span class="resumen__label">Ingresos</span>
+        <span class="resumen__valor" id="total-ingresos">$0</span>
+      </div>
+      <div class="resumen__item resumen__item--egreso">
+        <span class="resumen__label">Egresos</span>
+        <span class="resumen__valor" id="total-egresos">$0</span>
+      </div>
+      <div class="resumen__item resumen__item--saldo" id="item-saldo">
+        <span class="resumen__label">Saldo en caja</span>
+        <span class="resumen__valor" id="total-saldo">$0</span>
+      </div>
+    </section>
+
+    <main class="contenido">
+      <section class="columna columna--formulario">
+        <form id="form-movimiento" class="mov-form" novalidate>
+          <h2 class="mov-form__titulo">Nuevo movimiento</h2>
+
+          <div class="campo">
+            <label for="tipo">Tipo</label>
+            <select id="tipo">
+              <option value="">Selecciona tipo</option>
+              <option value="ingreso">Ingreso</option>
+              <option value="egreso">Egreso</option>
+            </select>
+            <span class="error" id="error-tipo"></span>
+          </div>
+
+          <div class="campo">
+            <label for="producto">Producto</label>
+            <select id="producto">
+              <option value="">Selecciona producto</option>
+              <option value="Cerveza">Cerveza</option>
+              <option value="Whisky">Whisky</option>
+              <option value="Ron">Ron</option>
+              <option value="Piscola">Piscola</option>
+              <option value="Vino">Vino</option>
+              <option value="Agua">Agua</option>
+              <option value="Energética">Energética</option>
+              <option value="Cigarros">Cigarros</option>
+              <option value="Gin">Gin</option>
+            </select>
+            <span class="error" id="error-producto"></span>
+          </div>
+
+          <div class="fila-doble">
+            <div class="campo">
+              <label for="cantidad">Cantidad</label>
+              <input id="cantidad" type="number" min="1" placeholder="Ej: 3" />
+              <span class="error" id="error-cantidad"></span>
+            </div>
+
+            <div class="campo">
+              <label for="monto">Monto (CLP)</label>
+              <input id="monto" type="number" min="0" placeholder="Ej: 5000" />
+              <span class="error" id="error-monto"></span>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="detalle">Detalle</label>
+            <input id="detalle" type="text" placeholder="Ej: Venta barra turno noche" />
+            <span class="error" id="error-detalle"></span>
+          </div>
+
+          <button type="submit" class="boton-primario">Registrar movimiento</button>
+
+          <div class="toast" id="toast" hidden></div>
+        </form>
+      </section>
+
+      <section class="columna columna--lista">
+        <h2 class="lista__titulo">Movimientos (<span id="contador-movimientos">0</span>)</h2>
+        <p class="lista-vacia" id="lista-vacia">Sin movimientos registrados todavía.</p>
+        <ul class="mov-lista" id="lista-movimientos"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Sistema de ingresos y egresos de barra · Proyecto académico Front End</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

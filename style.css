@@ -1,0 +1,334 @@
+:root {
+  --color-bg: #3a3937;
+  --color-bg-panel: #2c2b29;
+  --color-bg-input: #232220;
+  --color-concreto: #4f4e4b;
+  --color-rojo: #c11e1e;
+  --color-rojo-oscuro: #8f1515;
+  --color-blanco: #f4f3f1;
+  --color-texto-muted: #b3b0ab;
+  --color-border: #55534f;
+  --color-verde: #4f8f5b;
+
+  --font-display: 'Archivo Black', sans-serif;
+  --font-body: 'Barlow Condensed', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 18px 18px;
+  color: var(--color-blanco);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.25em;
+  color: var(--color-rojo);
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+.hero__titulo {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  margin: 0 0 12px;
+  letter-spacing: 0.02em;
+}
+
+.hero__subtitulo {
+  color: var(--color-texto-muted);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* ---------- Resumen de caja ---------- */
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--color-border);
+  border: 3px solid var(--color-blanco);
+  margin-bottom: 40px;
+}
+
+@media (max-width: 640px) {
+  .resumen {
+    grid-template-columns: 1fr;
+  }
+}
+
+.resumen__item {
+  background: var(--color-bg-panel);
+  padding: 20px;
+  text-align: center;
+}
+
+.resumen__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--color-texto-muted);
+  margin-bottom: 8px;
+}
+
+.resumen__valor {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.resumen__item--ingreso .resumen__valor {
+  color: var(--color-verde);
+}
+
+.resumen__item--egreso .resumen__valor {
+  color: var(--color-rojo);
+}
+
+.resumen__item--saldo {
+  background: var(--color-rojo-oscuro);
+}
+
+.resumen__item--saldo .resumen__label {
+  color: rgba(244, 243, 241, 0.7);
+}
+
+.resumen__item--negativo {
+  background: #4a1010;
+}
+
+/* ---------- Layout principal ---------- */
+.contenido {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 56px;
+}
+
+@media (max-width: 760px) {
+  .contenido {
+    grid-template-columns: 1fr;
+  }
+}
+
+.columna--formulario {
+  background: var(--color-bg-panel);
+  border: 2px solid var(--color-border);
+  padding: 24px;
+}
+
+/* ---------- Formulario ---------- */
+.mov-form__titulo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 0 0 20px;
+}
+
+.fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-texto-muted);
+}
+
+.campo input,
+.campo select {
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 10px 12px;
+  color: var(--color-blanco);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--color-rojo);
+}
+
+.error {
+  color: var(--color-rojo);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+}
+
+.boton-primario {
+  width: 100%;
+  padding: 12px;
+  background: var(--color-rojo);
+  color: var(--color-blanco);
+  border: none;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.boton-primario:hover {
+  background: var(--color-rojo-oscuro);
+}
+
+.toast {
+  margin-top: 14px;
+  background: rgba(79, 143, 91, 0.15);
+  border: 1px solid var(--color-verde);
+  color: #cfe8d1;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+/* ---------- Lista de movimientos (tickets) ---------- */
+.lista__titulo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 0 0 18px;
+}
+
+.lista-vacia {
+  color: var(--color-texto-muted);
+  font-style: italic;
+}
+
+.mov-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticket {
+  background: var(--color-bg-panel);
+  border: 1px dashed var(--color-border);
+  border-left: 4px solid var(--color-verde);
+  padding: 14px 16px;
+  position: relative;
+}
+
+.ticket--egreso {
+  border-left-color: var(--color-rojo);
+}
+
+.ticket__encabezado {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-texto-muted);
+  margin-bottom: 8px;
+}
+
+.ticket__tipo {
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.ticket--ingreso .ticket__tipo {
+  color: var(--color-verde);
+}
+
+.ticket--egreso .ticket__tipo {
+  color: var(--color-rojo);
+}
+
+.ticket__cuerpo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.ticket__producto {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  flex: 1;
+}
+
+.ticket__cantidad {
+  font-family: var(--font-mono);
+  color: var(--color-texto-muted);
+  font-size: 0.85rem;
+}
+
+.ticket__monto {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.ticket__detalle {
+  margin: 0 0 10px;
+  color: var(--color-texto-muted);
+  font-size: 0.9rem;
+}
+
+.boton-eliminar {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-texto-muted);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.boton-eliminar:hover {
+  border-color: var(--color-rojo);
+  color: var(--color-rojo);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  margin-top: 60px;
+  color: var(--color-texto-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
